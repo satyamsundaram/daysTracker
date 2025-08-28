@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DaysTracker</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="container header-inner">
+        <h1>DaysTracker</h1>
+        <div id="overview" class="overview">
+          <div class="overview-item">
+            <span class="label">Trackers</span>
+            <span id="overview-count" class="value">0</span>
+          </div>
+          <div class="overview-item">
+            <span class="label">Tracking to Today</span>
+            <span id="overview-to-today" class="value">0</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>Create or Edit Tracker</h2>
+        <form id="tracker-form" class="form" autocomplete="off">
+          <input type="hidden" id="tracker-id" />
+
+          <div class="form-row">
+            <label for="title">Title</label>
+            <input id="title" name="title" type="text" placeholder="e.g., Since we met" required>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-row">
+              <label for="start-date">Start date</label>
+              <input id="start-date" name="start-date" type="date" required>
+            </div>
+            <div class="form-row">
+              <label for="end-date">End date</label>
+              <input id="end-date" name="end-date" type="date">
+            </div>
+          </div>
+
+          <div class="form-row checkbox-row">
+            <label class="checkbox">
+              <input id="to-today" name="to-today" type="checkbox">
+              <span>Track until today (auto-updates daily)</span>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary" id="save-btn">Save</button>
+            <button type="button" class="btn" id="reset-btn">Reset</button>
+            <button type="button" class="btn danger hidden" id="cancel-edit-btn">Cancel Edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="list-header">
+          <h2>Your Trackers</h2>
+          <button id="add-new-btn" class="btn">Add New</button>
+        </div>
+        <div id="empty-state" class="empty-state">No trackers yet. Create your first above.</div>
+        <ul id="tracker-list" class="tracker-list"></ul>
+      </section>
+    </main>
+
+    <footer class="container footer">
+      <span>Made with ❤️ — stored locally in your browser</span>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+  </html>
+
+
